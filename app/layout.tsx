@@ -50,6 +50,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${poppins.variable} h-full antialiased`}>
+      <meta name="google-site-verification" content="miFhUEHpG5hw5O4av7RzlEJE-d5vxdVZA4DB0y8J7yc" />
       <body className="flex min-h-full flex-col bg-canvas text-ink">
         <a
           href="#main-content"
