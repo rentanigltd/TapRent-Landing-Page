@@ -4,11 +4,12 @@ import {
   formatListingStatus,
   formatListingType,
   formatLocation,
+  getInitials,
   getPropertyTitle,
 } from "@/src/lib/formatters";
 import type { PropertyListing } from "@/src/types/property";
 import { ArrowRightIcon, MapPinIcon } from "@/src/components/ui/icons";
-import { PropertyImage } from "./property-image";
+import { PropertyCardCarousel } from "./property-card-carousel";
 
 interface PropertyCardProps {
   property: PropertyListing;
@@ -20,7 +21,20 @@ export function PropertyCard({ property }: PropertyCardProps) {
   const price = formatCurrency(property.price, property.currency);
   const statusLabel = formatListingStatus(property.status);
   const typeLabel = formatListingType(property.listing_type);
-  const mainImage = property.images?.main?.trim() || null;
+
+  const images = [
+    ...(property.images?.main?.trim() ? [property.images.main.trim()] : []),
+    ...(property.images?.gallery ?? []).map((u) => u?.trim()).filter(Boolean),
+  ].filter((url, idx, arr) => arr.indexOf(url) === idx);
+
+  const hostName =
+    property.agent_contact?.name?.trim() ||
+    property.owner?.full_name?.trim() ||
+    "";
+  const hostAvatar =
+    property.agent_contact?.avatar_url?.trim() ||
+    property.owner?.avatar_url?.trim() ||
+    "";
 
   const attributes: string[] = [];
   if (typeof property.details?.bedrooms === "number" && property.details.bedrooms > 0) {
@@ -45,14 +59,13 @@ export function PropertyCard({ property }: PropertyCardProps) {
         href={`/properties/${encodeURIComponent(property.id)}`}
         className="relative block aspect-[16/10] w-full overflow-hidden bg-subtle"
       >
-        <PropertyImage
-          src={mainImage}
+        <PropertyCardCarousel
+          images={images}
           alt={title}
           fallbackLabel={typeLabel}
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
         />
 
-        <div className="absolute left-3 top-3 flex flex-wrap gap-2">
+        <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap gap-2">
           <span className="rounded-full bg-card/95 px-2.5 py-1 text-xs font-medium text-ink shadow-xs backdrop-blur-xs">
             {statusLabel}
           </span>
@@ -99,10 +112,32 @@ export function PropertyCard({ property }: PropertyCardProps) {
           </div>
         )}
 
-        <div className="mt-auto pt-4">
+        <div className="mt-auto flex items-center justify-between gap-3 pt-4">
+          {hostName ? (
+            <div className="flex min-w-0 items-center gap-2">
+              {hostAvatar ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={hostAvatar}
+                  alt={hostName}
+                  className="h-7 w-7 shrink-0 rounded-full object-cover ring-1 ring-hairline"
+                />
+              ) : (
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-pale text-[11px] font-semibold text-brand">
+                  {getInitials(hostName)}
+                </span>
+              )}
+              <span className="truncate text-xs font-medium capitalize text-slate">
+                {hostName}
+              </span>
+            </div>
+          ) : (
+            <span />
+          )}
+
           <Link
             href={`/properties/${encodeURIComponent(property.id)}`}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-brand transition-colors hover:text-brand-dark"
+            className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-brand transition-colors hover:text-brand-dark"
           >
             View details
             <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -112,4 +147,3 @@ export function PropertyCard({ property }: PropertyCardProps) {
     </article>
   );
 }
-

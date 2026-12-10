@@ -1,6 +1,6 @@
 export const BRAND = {
   name: "TapRent",
-  legalEntity: "Rentas Nig Ltd",
+  legalEntity: "TapRent Nig Ltd",
   tagline: "Find Your Place. Make It TapRent.",
   description:
     "A connected real-estate platform bringing together properties, tenants, landlords, agents, and trusted property service providers in one place.",
@@ -16,7 +16,7 @@ export function getApiBaseUrl(): string | null {
 
 export function getSiteUrl(): string {
   const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (!raw) return "https://taprent.ng";
+  if (!raw) return "https://www.usetaprent.com";
   return raw.replace(/\/+$/, "");
 }
 
@@ -29,11 +29,11 @@ export function getAppUrl(path = ""): string | null {
 }
 
 export function getSupportContact(): {
-  email: string | null;
+  email: string;
   phone: string | null;
 } {
   return {
-    email: process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() || null,
+    email: process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() || "support@usetaprent.com",
     phone: process.env.NEXT_PUBLIC_SUPPORT_PHONE?.trim() || null,
   };
 }

@@ -58,11 +58,28 @@ export function formatListingStatus(status: string | undefined): string {
   );
 }
 
+const PLACEHOLDER_LOCATION_VALUES = new Set([
+  "city",
+  "main street",
+  "n/a",
+  "none",
+  "unknown",
+  "null",
+  "undefined",
+]);
+
+function isCleanLocationPart(part?: string): part is string {
+  if (!part) return false;
+  const trimmed = part.trim();
+  if (!trimmed) return false;
+  return !PLACEHOLDER_LOCATION_VALUES.has(trimmed.toLowerCase());
+}
+
 export function formatLocation(address?: PropertyAddress): string {
   if (!address) return "Location not specified";
-  const parts = [address.area, address.city, address.state]
-    .map((part) => part?.trim())
-    .filter((part): part is string => Boolean(part));
+  const parts = [address.area, address.city, address.state].filter(
+    isCleanLocationPart
+  );
 
   const unique: string[] = [];
   for (const part of parts) {
@@ -73,12 +90,34 @@ export function formatLocation(address?: PropertyAddress): string {
   return unique.length > 0 ? unique.join(", ") : "Location not specified";
 }
 
+function formatSubtypeLabel(raw?: unknown): string | null {
+  if (typeof raw !== "string") return null;
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  return trimmed
+    .replace(/_/g, " ")
+    .replace(/\b\w/g, (char) => char.toUpperCase());
+}
+
 export function getPropertyTitle(property: PropertyListing): string {
   if (property.title?.trim()) return property.title.trim();
 
-  const typeLabel = formatListingType(property.listing_type);
+  const subtypeLabel =
+    formatSubtypeLabel(property.details?.house_type) ||
+    formatSubtypeLabel(property.details?.apartment_type) ||
+    formatSubtypeLabel(property.details?.commercial_type) ||
+    formatSubtypeLabel(property.details?.office_type) ||
+    formatSubtypeLabel(property.details?.warehouse_type);
+
+  const typeLabel = subtypeLabel || formatListingType(property.listing_type);
   const beds = property.details?.bedrooms;
-  const area = property.address?.area || property.address?.city;
+  const area = isCleanLocationPart(property.address?.area)
+    ? property.address?.area?.trim()
+    : isCleanLocationPart(property.address?.city)
+      ? property.address?.city?.trim()
+      : isCleanLocationPart(property.address?.state)
+        ? property.address?.state?.trim()
+        : undefined;
 
   if (typeof beds === "number" && beds > 0) {
     return area
@@ -96,6 +135,17 @@ export function getPropertyTitle(property: PropertyListing): string {
   }
 
   return area ? `${typeLabel} in ${area}` : typeLabel;
+}
+
+export function getInitials(name?: string): string {
+  if (!name?.trim()) return "TR";
+  return name
+    .trim()
+    .split(/\s+/)
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
 }
 
 export function extractAmenitiesList(

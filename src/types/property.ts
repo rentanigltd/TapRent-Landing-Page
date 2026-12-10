@@ -27,6 +27,7 @@ export interface PropertyAgentContact {
   phone?: string;
   company?: string;
   license_number?: string;
+  avatar_url?: string;
 }
 
 export interface PropertyLegalDisclosures {
@@ -79,6 +80,12 @@ export interface PropertyListing {
   created_at?: string;
   updated_at?: string;
   details?: PropertyDetailsMap;
+  owner?: {
+    id?: string;
+    full_name?: string;
+    avatar_url?: string;
+    role?: string;
+  };
 }
 
 export interface PropertyDetail extends PropertyListing {

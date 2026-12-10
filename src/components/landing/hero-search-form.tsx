@@ -11,15 +11,24 @@ export function HeroSearchForm() {
   const [listingType, setListingType] = useState("");
   const [state, setState] = useState("");
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  function buildParams() {
     const params = new URLSearchParams();
     if (search.trim()) params.set("search", search.trim());
     if (listingType) params.set("listing_type", listingType);
     if (state) params.set("state", state);
+    return params;
+  }
 
-    const qs = params.toString();
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const qs = buildParams().toString();
     router.push(qs ? `/properties?${qs}` : "/properties");
+  }
+
+  function handleOpenMoreFilters() {
+    const params = buildParams();
+    params.set("filters", "open");
+    router.push(`/properties?${params.toString()}`);
   }
 
   return (
@@ -98,6 +107,19 @@ export function HeroSearchForm() {
             Search
           </button>
         </div>
+      </div>
+
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-hairline pt-3">
+        <p className="text-xs text-slate">
+          Searching across all 36 Nigerian states &amp; FCT
+        </p>
+        <button
+          type="button"
+          onClick={handleOpenMoreFilters}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-brand/25 bg-brand-pale px-3 py-1.5 text-xs font-semibold text-brand transition-colors hover:bg-brand hover:text-white"
+        >
+          More Filters (Budget, Bedrooms &amp; Sort) →
+        </button>
       </div>
     </form>
   );

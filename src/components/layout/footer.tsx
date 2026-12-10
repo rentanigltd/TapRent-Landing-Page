@@ -38,18 +38,18 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#for-landlords" className="text-white/80 transition-colors hover:text-white">
-                  For Landlords
+                <Link href="/services" className="text-white/80 transition-colors hover:text-white">
+                  Our Services
                 </Link>
               </li>
               <li>
-                <Link href="/#for-agents" className="text-white/80 transition-colors hover:text-white">
-                  For Agents
+                <Link href="/rent/lagos" className="text-white/80 transition-colors hover:text-white">
+                  Properties in Lagos
                 </Link>
               </li>
               <li>
-                <Link href="/#for-service-providers" className="text-white/80 transition-colors hover:text-white">
-                  For Service Providers
+                <Link href="/rent/abuja" className="text-white/80 transition-colors hover:text-white">
+                  Properties in Abuja
                 </Link>
               </li>
             </ul>
@@ -61,13 +61,13 @@ export function Footer() {
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <Link href="/#how-it-works" className="text-white/80 transition-colors hover:text-white">
+                <Link href="/how-it-works" className="text-white/80 transition-colors hover:text-white">
                   How It Works
                 </Link>
               </li>
               <li>
-                <Link href="/#trust" className="text-white/80 transition-colors hover:text-white">
-                  Trust &amp; Safety
+                <Link href="/support" className="text-white/80 transition-colors hover:text-white">
+                  Support &amp; Inquiries
                 </Link>
               </li>
               <li>
@@ -93,20 +93,14 @@ export function Footer() {
               Contact &amp; Support
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm text-white/80">
-              {email ? (
-                <li>
-                  <a
-                    href={`mailto:${email}`}
-                    className="transition-colors hover:text-white"
-                  >
-                    {email}
-                  </a>
-                </li>
-              ) : (
-                <li className="text-white/60">
-                  Support email pending confirmation
-                </li>
-              )}
+              <li>
+                <a
+                  href={`mailto:${email}`}
+                  className="transition-colors hover:text-white"
+                >
+                  {email}
+                </a>
+              </li>
               {phone ? (
                 <li>
                   <a
@@ -117,6 +111,14 @@ export function Footer() {
                   </a>
                 </li>
               ) : null}
+              <li>
+                <Link
+                  href="/support"
+                  className="inline-flex text-xs font-medium text-brand-pale underline underline-offset-4 transition-colors hover:text-white"
+                >
+                  Submit an inquiry →
+                </Link>
+              </li>
               <li className="pt-1 text-xs leading-relaxed text-white/60">
                 Operated by {BRAND.legalEntity}.
               </li>

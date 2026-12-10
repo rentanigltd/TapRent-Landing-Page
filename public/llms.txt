@@ -1,0 +1,38 @@
+# TapRent
+
+> TapRent (operated by TapRent Nig Ltd) is a connected Nigerian real-estate platform bringing together verified property listings, tenants, landlords, real-estate agents, licensed legal practitioners, and skilled property service providers in one place.
+
+Website: https://www.usetaprent.com
+Support: support@usetaprent.com
+
+## Core Pages
+- Homepage: https://www.usetaprent.com/
+- Explore All Properties: https://www.usetaprent.com/properties
+- Our Services: https://www.usetaprent.com/services
+- How It Works & Trust: https://www.usetaprent.com/how-it-works
+- Support & Inquiries: https://www.usetaprent.com/support
+- Terms of Use: https://www.usetaprent.com/terms
+- Privacy Policy: https://www.usetaprent.com/privacy
+
+## Browse Properties by State
+- Lagos: https://www.usetaprent.com/rent/lagos
+- Abuja (FCT): https://www.usetaprent.com/rent/abuja
+- Rivers: https://www.usetaprent.com/rent/rivers
+- Ogun: https://www.usetaprent.com/rent/ogun
+- Oyo: https://www.usetaprent.com/rent/oyo
+- Enugu: https://www.usetaprent.com/rent/enugu
+- Kano: https://www.usetaprent.com/rent/kano
+- Kaduna: https://www.usetaprent.com/rent/kaduna
+- Edo: https://www.usetaprent.com/rent/edo
+- Delta: https://www.usetaprent.com/rent/delta
+- Anambra: https://www.usetaprent.com/rent/anambra
+- Akwa Ibom: https://www.usetaprent.com/rent/akwa-ibom
+
+## Key Services
+- Verified property discovery (for rent, for sale, short-let, commercial, land) with transparent fee breakdowns.
+- Escrow-protected property inspection scheduling via Paystack and TapRent Wallet.
+- Pay-as-you-go lawyer-reviewed and stamped legal documents (Tenancy Agreements, Notice to Quit, Notice of Owner's Intention, Final Notice to Vacate) with separate Legal Practitioner and Platform Convenience fees.
+- Tenant & estate document management portal (Document Vault, rent receipts, inventory checklists, service tickets).
+- Property Match Alerts across all 36 Nigerian states & FCT.
+- Verified Agent Directory and Service Provider Job Plug for local artisans.
+

@@ -9,7 +9,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "what-is-taprent",
     question: "What is TapRent?",
     answer:
-      "TapRent is a real-estate technology platform built by Rentas Nig Ltd that connects property seekers, landlords, real-estate agents, and property service providers in one place—combining property discovery, inspection scheduling, tenancy workflows, document generation, and service-provider job opportunities.",
+      "TapRent is a real-estate technology platform built by TapRent Nig Ltd that connects property seekers, landlords, real-estate agents, and property service providers in one place—combining property discovery, inspection scheduling, tenancy workflows, legal document generation, and service-provider job opportunities.",
   },
   {
     id: "who-can-use",

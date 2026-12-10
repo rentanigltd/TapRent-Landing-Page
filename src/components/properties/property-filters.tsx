@@ -18,7 +18,15 @@ export function PropertyFilters() {
   const [minPrice, setMinPrice] = useState(searchParams.get("min_price") ?? "");
   const [maxPrice, setMaxPrice] = useState(searchParams.get("max_price") ?? "");
   const [sortBy, setSortBy] = useState(searchParams.get("sort_by") ?? "newest");
-  const [showAdvanced, setShowAdvanced] = useState(false);
+  const [showAdvanced, setShowAdvanced] = useState(
+    () =>
+      searchParams.get("filters") === "open" ||
+      Boolean(
+        searchParams.get("bedrooms") ||
+          searchParams.get("min_price") ||
+          searchParams.get("max_price")
+      )
+  );
 
   const hasActiveFilters = Boolean(
     search || listingType || state || bedrooms || minPrice || maxPrice
@@ -133,9 +141,12 @@ export function PropertyFilters() {
           type="button"
           onClick={() => setShowAdvanced((prev) => !prev)}
           aria-expanded={showAdvanced}
-          className="text-xs font-medium text-brand hover:text-brand-dark"
+          className="inline-flex min-h-[38px] items-center gap-2 rounded-xl border border-brand/30 bg-brand-pale px-4 py-1.5 text-xs font-semibold text-brand transition-colors hover:bg-brand hover:text-white"
         >
-          {showAdvanced ? "Hide more filters" : "More filters (budget, bedrooms, sort)"}
+          <span>{showAdvanced ? "Hide More Filters" : "More Filters"}</span>
+          <span className="text-[11px] opacity-80">
+            (Budget, Bedrooms, Sort)
+          </span>
         </button>
 
         {hasActiveFilters && (

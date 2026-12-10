@@ -1,34 +1,50 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { BRAND, getAppUrl } from "@/src/lib/config/env";
-import { CloseIcon, MenuIcon } from "@/src/components/ui/icons";
+import { OUR_SERVICES } from "@/src/content/landing";
+import { ChevronDownIcon, CloseIcon, MenuIcon } from "@/src/components/ui/icons";
 
 const NAV_LINKS = [
   { href: "/properties", label: "Explore Properties" },
-  { href: "/#for-landlords", label: "For Landlords" },
-  { href: "/#for-agents", label: "For Agents" },
-  { href: "/#for-service-providers", label: "For Service Providers" },
-  { href: "/#how-it-works", label: "How It Works" },
+  { href: "/how-it-works", label: "How It Works" },
+  { href: "/support", label: "Support" },
   { href: "/#faqs", label: "FAQs" },
 ];
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
   const loginUrl = getAppUrl("/login");
   const registerUrl = getAppUrl("/register");
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        setServicesOpen(false);
+      }
     }
-    if (menuOpen) {
-      window.addEventListener("keydown", onKeyDown);
+    function onClickOutside(event: MouseEvent) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setServicesOpen(false);
+      }
     }
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [menuOpen]);
+    window.addEventListener("keydown", onKeyDown);
+    document.addEventListener("mousedown", onClickOutside);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("mousedown", onClickOutside);
+    };
+  }, []);
 
   return (
     <header className="sticky top-0 z-40 border-b border-hairline/90 bg-card/95 backdrop-blur-md">
@@ -55,7 +71,66 @@ export function Navbar() {
           aria-label="Primary navigation"
           className="hidden items-center gap-1 lg:flex"
         >
-          {NAV_LINKS.map((item) => (
+          <Link
+            href="/properties"
+            className="rounded-lg px-3 py-2 text-sm font-medium text-slate transition-colors hover:bg-subtle hover:text-ink"
+          >
+            Explore Properties
+          </Link>
+
+          {/* Our Services Dropdown */}
+          <div ref={dropdownRef} className="relative">
+            <button
+              type="button"
+              onClick={() => setServicesOpen((prev) => !prev)}
+              aria-expanded={servicesOpen}
+              aria-haspopup="true"
+              className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-slate transition-colors hover:bg-subtle hover:text-ink"
+            >
+              Our Services
+              <ChevronDownIcon
+                className={`h-4 w-4 transition-transform duration-150 ${
+                  servicesOpen ? "rotate-180 text-brand" : ""
+                }`}
+              />
+            </button>
+
+            {servicesOpen && (
+              <div className="absolute left-0 top-full z-50 mt-2 w-[560px] rounded-2xl border border-hairline bg-card p-4 shadow-xl">
+                <div className="mb-3 flex items-center justify-between border-b border-hairline pb-2.5">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-brand">
+                    Our Services
+                  </p>
+                  <Link
+                    href="/services"
+                    onClick={() => setServicesOpen(false)}
+                    className="text-xs font-semibold text-brand hover:text-brand-dark"
+                  >
+                    View all services →
+                  </Link>
+                </div>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {OUR_SERVICES.map((service) => (
+                    <Link
+                      key={service.id}
+                      href={`/services#${service.id}`}
+                      onClick={() => setServicesOpen(false)}
+                      className="rounded-xl p-2.5 transition-colors hover:bg-brand-pale/70"
+                    >
+                      <p className="text-xs font-semibold leading-snug text-ink">
+                        {service.title}
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-slate">
+                        {service.audience}
+                      </p>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {NAV_LINKS.slice(1).map((item) => (
             <Link
               key={item.href}
               href={item.href}
@@ -76,7 +151,7 @@ export function Navbar() {
             </a>
           ) : (
             <Link
-              href="/#get-started"
+              href="/support"
               className="inline-flex min-h-[44px] items-center rounded-xl px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-subtle"
             >
               Log In
@@ -86,16 +161,16 @@ export function Navbar() {
           {registerUrl ? (
             <a
               href={registerUrl}
-              className="inline-flex min-h-[44px] items-center rounded-xl bg-brand px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-dark"
+              className="inline-flex min-h-[44px] items-center rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
             >
-              Get Started
+              Create Free Account
             </a>
           ) : (
             <Link
-              href="/properties"
-              className="inline-flex min-h-[44px] items-center rounded-xl bg-brand px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-dark"
+              href="/#get-started"
+              className="inline-flex min-h-[44px] items-center rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
             >
-              Explore Properties
+              Create Free Account
             </Link>
           )}
         </div>
@@ -120,10 +195,59 @@ export function Navbar() {
         <nav
           id="mobile-navigation"
           aria-label="Mobile navigation"
-          className="border-t border-hairline bg-card px-4 pb-6 pt-3 shadow-sm lg:hidden"
+          className="max-h-[82vh] overflow-y-auto border-t border-hairline bg-card px-4 pb-6 pt-3 shadow-sm lg:hidden"
         >
           <ul className="space-y-1">
-            {NAV_LINKS.map((item) => (
+            <li>
+              <Link
+                href="/properties"
+                onClick={() => setMenuOpen(false)}
+                className="flex min-h-[44px] items-center rounded-xl px-3 text-base font-medium text-ink transition-colors hover:bg-subtle"
+              >
+                Explore Properties
+              </Link>
+            </li>
+
+            {/* Mobile Our Services Dropdown */}
+            <li>
+              <button
+                type="button"
+                onClick={() => setMobileServicesOpen((prev) => !prev)}
+                aria-expanded={mobileServicesOpen}
+                className="flex min-h-[44px] w-full items-center justify-between rounded-xl px-3 text-base font-medium text-ink transition-colors hover:bg-subtle"
+              >
+                <span>Our Services</span>
+                <ChevronDownIcon
+                  className={`h-5 w-5 text-slate transition-transform ${
+                    mobileServicesOpen ? "rotate-180 text-brand" : ""
+                  }`}
+                />
+              </button>
+
+              {mobileServicesOpen && (
+                <div className="mt-1 space-y-1 rounded-xl bg-canvas p-2">
+                  <Link
+                    href="/services"
+                    onClick={() => setMenuOpen(false)}
+                    className="block rounded-lg px-3 py-2 text-xs font-semibold uppercase tracking-wider text-brand hover:bg-brand-pale/60"
+                  >
+                    View All Services →
+                  </Link>
+                  {OUR_SERVICES.map((service) => (
+                    <Link
+                      key={service.id}
+                      href={`/services#${service.id}`}
+                      onClick={() => setMenuOpen(false)}
+                      className="block rounded-lg px-3 py-2 text-sm font-medium text-charcoal hover:bg-brand-pale/60 hover:text-brand"
+                    >
+                      {service.title}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </li>
+
+            {NAV_LINKS.slice(1).map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
@@ -147,7 +271,7 @@ export function Navbar() {
               </a>
             ) : (
               <Link
-                href="/#get-started"
+                href="/support"
                 onClick={() => setMenuOpen(false)}
                 className="flex min-h-[44px] items-center justify-center rounded-xl border border-input-border px-4 text-sm font-medium text-ink transition-colors hover:bg-subtle"
               >
@@ -155,11 +279,11 @@ export function Navbar() {
               </Link>
             )}
             <Link
-              href={registerUrl ?? "/properties"}
+              href={registerUrl ?? "/#get-started"}
               onClick={() => setMenuOpen(false)}
-              className="flex min-h-[44px] items-center justify-center rounded-xl bg-brand px-4 text-sm font-medium text-white transition-colors hover:bg-brand-dark"
+              className="flex min-h-[44px] items-center justify-center rounded-xl bg-brand px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
             >
-              {registerUrl ? "Get Started" : "Explore Properties"}
+              Create Your Free Account Now!
             </Link>
           </div>
         </nav>
@@ -167,4 +291,3 @@ export function Navbar() {
     </header>
   );
 }
-

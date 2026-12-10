@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import { BRAND, getSiteUrl } from "@/src/lib/config/env";
+import { buildOrganizationSchema, buildWebsiteSchema } from "@/src/lib/schema";
+import { JsonLd } from "@/src/components/seo/JsonLd";
 import { Navbar } from "@/src/components/layout/navbar";
 import { Footer } from "@/src/components/layout/footer";
 import "./globals.css";
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
     description: BRAND.description,
     images: [
       {
-        url: "/images/hero-residence.jpg",
+        url: "/images/hero-residence-dark.jpg",
         width: 1200,
         height: 675,
         alt: `${BRAND.name} residential real-estate platform`,
@@ -43,7 +45,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${BRAND.name} — ${BRAND.tagline}`,
     description: BRAND.description,
-    images: ["/images/hero-residence.jpg"],
+    images: ["/images/hero-residence-dark.jpg"],
   },
 };
 
@@ -51,6 +53,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${poppins.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-canvas text-ink">
+        <JsonLd data={buildOrganizationSchema()} />
+        <JsonLd data={buildWebsiteSchema()} />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-brand focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-white"

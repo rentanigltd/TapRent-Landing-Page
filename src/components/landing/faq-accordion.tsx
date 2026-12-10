@@ -34,20 +34,24 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
                 />
               </button>
             </h3>
-            {isOpen && (
-              <div
-                id={`faq-panel-${item.id}`}
-                role="region"
-                aria-labelledby={`faq-trigger-${item.id}`}
-                className="px-5 pb-5 pt-1 text-sm leading-relaxed text-slate sm:px-6"
-              >
-                {item.answer}
+            {/* Always rendered in HTML DOM for search engines & AI assistants (SEO/AEO) */}
+            <div
+              id={`faq-panel-${item.id}`}
+              role="region"
+              aria-labelledby={`faq-trigger-${item.id}`}
+              className={`grid transition-all duration-200 ${
+                isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+              }`}
+            >
+              <div className="overflow-hidden">
+                <p className="px-5 pb-5 pt-1 text-sm leading-relaxed text-slate sm:px-6">
+                  {item.answer}
+                </p>
               </div>
-            )}
+            </div>
           </div>
         );
       })}
     </div>
   );
 }
-

@@ -2,13 +2,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   getPropertyInspectionAvailability,
+  getPublicProperties,
   getPublicPropertyById,
 } from "@/src/lib/api/properties";
 import {
   getPublicLandlordById,
   getPublicReviews,
 } from "@/src/lib/api/directory";
-import { getAppUrl } from "@/src/lib/config/env";
+import { getAppUrl, getSiteUrl } from "@/src/lib/config/env";
 import {
   extractAmenitiesList,
   formatCurrency,
@@ -16,15 +17,19 @@ import {
   formatListingType,
   formatLocation,
   formatShortDate,
+  getInitials,
   getPropertyTitle,
 } from "@/src/lib/formatters";
+import { buildBreadcrumbSchema, buildListingSchema } from "@/src/lib/schema";
+import { JsonLd } from "@/src/components/seo/JsonLd";
 import { ListingStateBox } from "@/src/components/ui/states";
 import {
   CalendarIcon,
   CheckCircleIcon,
   MapPinIcon,
 } from "@/src/components/ui/icons";
-import { PropertyImage } from "./property-image";
+import { PropertyCard } from "./property-card";
+import { PropertyGalleryLightbox } from "./property-gallery-lightbox";
 
 export async function PropertyDetailView({
   params,
@@ -53,14 +58,45 @@ export async function PropertyDetailView({
   }
 
   const property = propertyResult.data;
-  const [availabilityRes, reviewsRes, landlordRes] = await Promise.all([
-    getPropertyInspectionAvailability(property.id, 6),
-    getPublicReviews("listing", property.id, 3),
-    property.owner_id
-      ? getPublicLandlordById(property.owner_id)
-      : Promise.resolve(null),
-  ]);
+  const [availabilityRes, reviewsRes, landlordRes, relatedRes] =
+    await Promise.all([
+      getPropertyInspectionAvailability(property.id, 6),
+      getPublicReviews("listing", property.id, 3),
+      property.owner_id
+        ? getPublicLandlordById(property.owner_id)
+        : Promise.resolve(null),
+      getPublicProperties({
+        state: property.address?.state || undefined,
+        listing_type: property.listing_type || undefined,
+        limit: "4",
+        sort_by: "newest",
+        sort_order: "desc",
+      }),
+    ]);
 
+  let relatedProperties = (
+    relatedRes.ok ? relatedRes.data.properties : []
+  ).filter((item) => item.id !== property.id);
+
+  if (relatedProperties.length < 3) {
+    const fallbackRes = await getPublicProperties({
+      limit: "4",
+      sort_by: "newest",
+      sort_order: "desc",
+    });
+    if (fallbackRes.ok) {
+      const seen = new Set([property.id, ...relatedProperties.map((p) => p.id)]);
+      for (const candidate of fallbackRes.data.properties) {
+        if (!seen.has(candidate.id) && relatedProperties.length < 3) {
+          seen.add(candidate.id);
+          relatedProperties.push(candidate);
+        }
+      }
+    }
+  }
+  relatedProperties = relatedProperties.slice(0, 3);
+
+  const siteUrl = getSiteUrl();
   const title = getPropertyTitle(property);
   const location = formatLocation(property.address);
   const statusLabel = formatListingStatus(property.status);
@@ -69,7 +105,24 @@ export async function PropertyDetailView({
   const gallery = [
     ...(property.images?.main ? [property.images.main] : []),
     ...(property.images?.gallery ?? []),
-  ].filter(Boolean);
+  ].filter((url, idx, arr): url is string => Boolean(url) && arr.indexOf(url) === idx);
+
+  const hostName =
+    (landlordRes?.ok ? landlordRes.data.full_name : undefined) ||
+    property.agent_contact?.name ||
+    property.owner?.full_name ||
+    "";
+  const hostCompany =
+    (landlordRes?.ok ? landlordRes.data.company_name : undefined) ||
+    property.agent_contact?.company ||
+    "";
+  const hostAvatar =
+    (landlordRes?.ok ? landlordRes.data.avatar_url : undefined) ||
+    property.agent_contact?.avatar_url ||
+    property.owner?.avatar_url ||
+    "";
+  const isHostVerified =
+    landlordRes?.ok && landlordRes.data.verification_status === "verified";
 
   const feeRows = [
     { label: "Base price", amount: property.price },
@@ -84,6 +137,15 @@ export async function PropertyDetailView({
 
   return (
     <article className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+      <JsonLd data={buildListingSchema(property)} />
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: "Home", url: `${siteUrl}/` },
+          { name: "Explore Properties", url: `${siteUrl}/properties` },
+          { name: title, url: `${siteUrl}/properties/${encodeURIComponent(property.id)}` },
+        ])}
+      />
+
       <nav aria-label="Breadcrumb" className="mb-6 text-sm text-slate">
         <Link href="/" className="hover:text-ink">
           Home
@@ -96,31 +158,12 @@ export async function PropertyDetailView({
         <span className="text-ink">{title}</span>
       </nav>
 
-      {/* Photo Gallery */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-hairline bg-subtle lg:col-span-8">
-          <PropertyImage
-            src={gallery[0]}
-            alt={title}
-            fallbackLabel={typeLabel}
-          />
-        </div>
-
-        <div className="grid grid-cols-2 gap-4 lg:col-span-4 lg:grid-cols-1">
-          {gallery.slice(1, 3).map((imgUrl, idx) => (
-            <div
-              key={imgUrl + idx}
-              className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-hairline bg-subtle"
-            >
-              <PropertyImage
-                src={imgUrl}
-                alt={`${title} photo ${idx + 2}`}
-                fallbackLabel={typeLabel}
-              />
-            </div>
-          ))}
-        </div>
-      </div>
+      {/* Interactive Zoom & Swipe Photo Gallery */}
+      <PropertyGalleryLightbox
+        images={gallery}
+        title={title}
+        fallbackLabel={typeLabel}
+      />
 
       {/* Main Content + Sidebar */}
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
@@ -337,42 +380,75 @@ export async function PropertyDetailView({
             </div>
           )}
 
-          {/* Sanitized Landlord / Agent Info */}
-          {(landlordRes?.ok || property.agent_contact?.name) && (
+          {/* Sanitized Landlord / Agent Info with Profile Picture */}
+          {Boolean(hostName) && (
             <div className="rounded-2xl border border-hairline bg-card p-6">
               <h2 className="text-sm font-semibold text-ink">Listed by</h2>
-              {landlordRes?.ok ? (
-                <div className="mt-3 space-y-1 text-sm">
-                  <p className="font-medium capitalize text-ink">
-                    {landlordRes.data.full_name}
+              <div className="mt-3 flex items-center gap-3">
+                {hostAvatar ? (
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img
+                    src={hostAvatar}
+                    alt={hostName}
+                    className="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-brand-pale"
+                  />
+                ) : (
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-pale text-sm font-bold text-brand">
+                    {getInitials(hostName)}
+                  </div>
+                )}
+                <div className="min-w-0 space-y-0.5 text-sm">
+                  <p className="truncate font-semibold capitalize text-ink">
+                    {hostName}
                   </p>
-                  {landlordRes.data.company_name && (
-                    <p className="text-xs text-slate">
-                      {landlordRes.data.company_name}
-                    </p>
-                  )}
-                  {landlordRes.data.verification_status === "verified" && (
-                    <span className="mt-2 inline-flex rounded-full bg-brand-pale px-2.5 py-0.5 text-xs font-medium text-brand">
+                  {hostCompany ? (
+                    <p className="truncate text-xs text-slate">{hostCompany}</p>
+                  ) : null}
+                  {isHostVerified && (
+                    <span className="mt-1 inline-flex rounded-full bg-brand-pale px-2.5 py-0.5 text-[11px] font-semibold text-brand">
                       Verified profile
                     </span>
                   )}
                 </div>
-              ) : (
-                <div className="mt-3 space-y-1 text-sm">
-                  <p className="font-medium text-ink">
-                    {property.agent_contact?.name}
-                  </p>
-                  {property.agent_contact?.company && (
-                    <p className="text-xs text-slate">
-                      {property.agent_contact.company}
-                    </p>
-                  )}
-                </div>
-              )}
+              </div>
             </div>
           )}
         </aside>
       </div>
+
+      {/* Other Properties You May Like */}
+      {relatedProperties.length > 0 && (
+        <section
+          aria-labelledby="related-properties-heading"
+          className="mt-14 border-t border-hairline pt-12"
+        >
+          <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-brand">
+                Keep Exploring
+              </p>
+              <h2
+                id="related-properties-heading"
+                className="mt-1 text-2xl font-bold tracking-tight text-ink"
+              >
+                Other properties you may like
+              </h2>
+            </div>
+            <Link
+              href="/properties"
+              className="text-sm font-semibold text-brand hover:text-brand-dark"
+            >
+              Browse all listings →
+            </Link>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {relatedProperties.map((related) => (
+              <PropertyCard key={related.id} property={related} />
+            ))}
+          </div>
+        </section>
+      )}
     </article>
   );
 }

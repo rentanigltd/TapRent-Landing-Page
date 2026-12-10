@@ -2,6 +2,7 @@ export interface PublicLandlord {
   id: string;
   user_id?: string;
   full_name: string;
+  avatar_url?: string;
   company_name?: string;
   is_corporate?: boolean;
   verification_status?: string;
@@ -15,6 +16,7 @@ export interface PublicAgent {
   id: string;
   user_id?: string;
   full_name: string;
+  avatar_url?: string;
   agency_name?: string;
   office_address?: {
     street?: string;
