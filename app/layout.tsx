@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     description: BRAND.description,
     images: [
       {
-        url: "/images/hero-residence-dark.jpg",
+        url: "/images/hero-residence.jpg",
         width: 1200,
         height: 675,
         alt: `${BRAND.name} residential real-estate platform`,
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${BRAND.name} — ${BRAND.tagline}`,
     description: BRAND.description,
-    images: ["/images/hero-residence-dark.jpg"],
+    images: ["/images/hero-residence.jpg"],
   },
 };
 

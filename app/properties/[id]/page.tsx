@@ -39,7 +39,7 @@ export async function generateMetadata({
     ? property.property_description.replace(/\s+/g, " ").trim().slice(0, 160)
     : `${baseTitle} (${statusLabel}) located in ${location} for ${price}. Inspect photos, fee breakdown, and book a verified inspection on ${BRAND.name}.`;
 
-  const ogImage = property.images?.main?.trim() || "/images/hero-residence-dark.jpg";
+  const ogImage = property.images?.main?.trim() || "/images/hero-residence.jpg";
   const canonicalPath = `/properties/${encodeURIComponent(property.id)}`;
 
   return {

@@ -29,34 +29,34 @@ export default function HomePage() {
     <>
       <JsonLd data={buildFaqSchema(FAQ_ITEMS)} />
 
-      {/* Section 1: Full-Bleed Dark Architectural Hero Background */}
-      <section className="relative overflow-hidden border-b border-hairline bg-[#091A12]">
+      {/* Section 1: Full-Bleed Bright Architectural Hero Background */}
+      <section className="relative overflow-hidden border-b border-hairline bg-[#163325]">
         <Image
-          src="/images/hero-residence-dark.jpg"
-          alt="Modern dark-toned luxury residential house in Nigeria"
+          src="/images/hero-residence.jpg"
+          alt="Bright modern luxury residential apartments in Nigeria under a clear daytime sky"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center"
+          className="object-cover object-center brightness-105"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#06140E]/92 via-[#092016]/80 to-[#06140E]/55"
+          className="absolute inset-0 bg-gradient-to-b from-[#061A11]/55 via-[#061A11]/45 to-[#061A11]/65 lg:bg-gradient-to-r lg:from-[#061A11]/72 lg:via-[#061A11]/40 lg:to-[#061A11]/12"
         />
 
         <div className="relative mx-auto max-w-7xl px-4 pb-12 pt-14 sm:px-6 lg:px-8 lg:pb-16 lg:pt-24">
           <div className="max-w-3xl">
             {/* Trust & Authority Proof Badge */}
-            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
+            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/30 bg-[#061A11]/45 px-4 py-1.5 text-xs font-semibold text-white shadow-sm backdrop-blur-md">
               <span className="inline-block h-2 w-2 rounded-full bg-emerald-400" />
               Joined by 10,000+ users across Nigeria
             </div>
 
-            <h1 className="mt-6 text-4xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <h1 className="mt-6 text-4xl font-extrabold leading-[1.12] tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)] sm:text-5xl lg:text-6xl">
               {BRAND.tagline}
             </h1>
 
-            <p className="mt-5 max-w-2xl text-base font-medium leading-relaxed text-white/85 sm:text-lg">
+            <p className="mt-5 max-w-2xl text-base font-medium leading-relaxed text-white/95 drop-shadow-[0_1px_8px_rgba(0,0,0,0.45)] sm:text-lg">
               Find verified homes, list and boost your properties, hire vetted agents and
               artisans, and generate lawyer-reviewed estate documents—all in one place.
             </p>
@@ -83,7 +83,7 @@ export default function HomePage() {
 
               <Link
                 href="/properties"
-                className="inline-flex min-h-[50px] items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+                className="inline-flex min-h-[50px] items-center gap-2 rounded-xl border border-white/40 bg-[#061A11]/45 px-6 py-3 text-sm font-semibold text-white shadow-sm backdrop-blur-md transition-colors hover:bg-[#061A11]/65"
               >
                 Explore Live Properties
               </Link>

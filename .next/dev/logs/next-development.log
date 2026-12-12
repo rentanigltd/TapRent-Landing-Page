@@ -12,3 +12,6 @@
 {"timestamp":"00:00:20.911","source":"Server","level":"ERROR","message":"TypeError: fetch failed"}
 {"timestamp":"00:00:20.922","source":"Server","level":"ERROR","message":"TypeError: fetch failed"}
 {"timestamp":"00:00:23.375","source":"Server","level":"ERROR","message":"Error: Route \"/properties/[id]\": Next.js encountered the unstable value `Date.now()` while prerendering.\n\nThis value can change between renders, so it must be either prerendered or computed later.\n\nWays to fix this:\n  - [dynamic] Render at request time by calling `await io()` before this read inside a parent `<Suspense>` boundary\n  - [cache] Prerender and cache the value with `\"use cache\"`\n  - [client] Move the read into a Client Component and wrap it in a parent `<Suspense>` boundary\n  - [measure] If the value is for telemetry, use a timing API such as `performance.now()`\n\nLearn more: https://nextjs.org/docs/messages/blocking-prerender-current-time"}
+{"timestamp":"00:02:06.835","source":"Server","level":"LOG","message":"✓ Compiled in 501ms"}
+{"timestamp":"00:02:08.256","source":"Server","level":"ERROR","message":"TypeError: fetch failed"}
+{"timestamp":"00:05:21.793","source":"Server","level":"ERROR","message":"TypeError: fetch failed"}
