@@ -28,6 +28,49 @@ export function getAppUrl(path = ""): string | null {
   return `${base}/${path.replace(/^\/+/, "")}`;
 }
 
+export const SOCIAL_LINKS = [
+  {
+    id: "x",
+    name: "X",
+    handle: "@TapRent_Officia",
+    href: "https://x.com/TapRent_Officia",
+  },
+  {
+    id: "facebook",
+    name: "Facebook",
+    handle: "TapRent",
+    href: "https://www.facebook.com/share/18ueFsbS29/?mibextid=qi2Omg",
+  },
+  {
+    id: "instagram",
+    name: "Instagram",
+    handle: "@taprent_official",
+    href: "https://www.instagram.com/taprent_official?dmpr=YXZhdHdscG56cDRu",
+  },
+  {
+    id: "tiktok",
+    name: "TikTok",
+    handle: "@taprent_official",
+    href: "https://www.tiktok.com/@taprent_official?_r=1&_t=ZS-9C5kue8KYAo",
+  },
+  {
+    id: "youtube",
+    name: "YouTube",
+    handle: "@TapRent_official",
+    href: "https://youtube.com/@taprent_official?si=tg3OVfkmLS0_jTvF",
+  },
+] as const;
+
+export function getAppStoreEnvUrls(): {
+  iosUrl: string | null;
+  androidUrl: string | null;
+} {
+  return {
+    iosUrl: process.env.NEXT_PUBLIC_IOS_APP_URL?.trim() || null,
+    androidUrl: process.env.NEXT_PUBLIC_ANDROID_APP_URL?.trim() || null,
+  };
+}
+
 export function getSupportContact(): {
   email: string;
   phone: string | null;

@@ -101,7 +101,31 @@ export async function PropertyDetailView({
   const location = formatLocation(property.address);
   const statusLabel = formatListingStatus(property.status);
   const typeLabel = formatListingType(property.listing_type);
-  const amenities = extractAmenitiesList(property.amenities);
+  const amenities = extractAmenitiesList(property);
+  const specsSource = property.details || property.specifications || {};
+  const specItems = [
+    typeof specsSource.bedrooms === "number" && specsSource.bedrooms > 0
+      ? { label: "Bedrooms", value: String(specsSource.bedrooms) }
+      : null,
+    typeof specsSource.bathrooms === "number" && specsSource.bathrooms > 0
+      ? { label: "Bathrooms", value: String(specsSource.bathrooms) }
+      : null,
+    typeof specsSource.toilets === "number" && specsSource.toilets > 0
+      ? { label: "Toilets", value: String(specsSource.toilets) }
+      : null,
+    typeof specsSource.living_rooms === "number" && specsSource.living_rooms > 0
+      ? { label: "Living Rooms", value: String(specsSource.living_rooms) }
+      : null,
+    typeof specsSource.parking_spaces === "number" && specsSource.parking_spaces > 0
+      ? { label: "Parking", value: String(specsSource.parking_spaces) }
+      : null,
+    typeof specsSource.floor_area_sqm === "number" && specsSource.floor_area_sqm > 0
+      ? { label: "Floor Area", value: `${specsSource.floor_area_sqm.toLocaleString()} sqm` }
+      : null,
+    typeof specsSource.land_size_sqm === "number" && specsSource.land_size_sqm > 0
+      ? { label: "Land Size", value: `${specsSource.land_size_sqm.toLocaleString()} sqm` }
+      : null,
+  ].filter((item): item is { label: string; value: string } => item !== null);
   const gallery = [
     ...(property.images?.main ? [property.images.main] : []),
     ...(property.images?.gallery ?? []),
@@ -204,14 +228,39 @@ export async function PropertyDetailView({
             </section>
           )}
 
+          {specItems.length > 0 && (
+            <section className="rounded-2xl border border-hairline bg-card p-6">
+              <h2 className="text-lg font-semibold text-ink">
+                Property specifications
+              </h2>
+              <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+                {specItems.map((spec) => (
+                  <div
+                    key={spec.label}
+                    className="rounded-xl border border-hairline bg-canvas px-3.5 py-3"
+                  >
+                    <dt className="text-xs font-medium text-ash">
+                      {spec.label}
+                    </dt>
+                    <dd className="mt-1 text-base font-bold text-ink">
+                      {spec.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
+
           {amenities.length > 0 && (
             <section className="rounded-2xl border border-hairline bg-card p-6">
-              <h2 className="text-lg font-semibold text-ink">Amenities</h2>
+              <h2 className="text-lg font-semibold text-ink">
+                Amenities &amp; features
+              </h2>
               <ul className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {amenities.map((item) => (
                   <li
                     key={item}
-                    className="flex items-center gap-2 text-sm text-charcoal"
+                    className="flex items-center gap-2 rounded-xl border border-hairline/70 bg-canvas/70 px-3 py-2 text-sm text-charcoal"
                   >
                     <CheckCircleIcon className="h-4 w-4 shrink-0 text-brand" />
                     <span>{item}</span>

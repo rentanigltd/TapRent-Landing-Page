@@ -1,7 +1,13 @@
 import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { BRAND, getAppUrl, getSupportContact } from "@/src/lib/config/env";
+import {
+  BRAND,
+  getAppStoreEnvUrls,
+  getAppUrl,
+  getSupportContact,
+} from "@/src/lib/config/env";
+import { AppDownloadBadges } from "@/src/components/ui/app-download-badges";
 import {
   CUSTOMER_REVIEWS,
   OUR_SERVICES,
@@ -24,6 +30,7 @@ import {
 export default function HomePage() {
   const registerUrl = getAppUrl("/register");
   const { email, phone } = getSupportContact();
+  const { iosUrl, androidUrl } = getAppStoreEnvUrls();
 
   return (
     <>
@@ -434,6 +441,19 @@ export default function HomePage() {
                 Explore Properties
                 <ArrowRightIcon className="h-4 w-4" />
               </Link>
+            </div>
+
+            <div className="mt-8 border-t border-white/20 pt-7">
+              <p className="mb-3.5 text-xs font-semibold uppercase tracking-wider text-white/80">
+                Download the TapRent Mobile App
+              </p>
+              <AppDownloadBadges
+                iosUrl={iosUrl}
+                androidUrl={androidUrl}
+                variant="dark"
+                size="md"
+                align="center"
+              />
             </div>
           </div>
         </div>

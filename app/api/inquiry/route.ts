@@ -30,6 +30,9 @@ export async function POST(request: Request) {
       );
     }
 
+    const reference = `INQ-${Date.now().toString(36).toUpperCase()}`;
+    const submittedAt = new Date().toISOString();
+
     const webhookUrl = process.env.SUPPORT_INQUIRY_WEBHOOK_URL?.trim();
     if (webhookUrl) {
       await fetch(webhookUrl, {
@@ -37,15 +40,49 @@ export async function POST(request: Request) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           source: "taprent-landing-page",
+          reference,
           name,
           contact,
           description,
-          submitted_at: new Date().toISOString(),
+          submitted_at: submittedAt,
         }),
       }).catch(() => {});
     }
 
-    const reference = `INQ-${Date.now().toString(36).toUpperCase()}`;
+    const resendApiKey = process.env.RESEND_API_KEY?.trim();
+    const toEmail =
+      process.env.SUPPORT_INQUIRY_TO_EMAIL?.trim() ||
+      process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() ||
+      "support@usetaprent.com";
+    const fromEmail =
+      process.env.SUPPORT_INQUIRY_FROM_EMAIL?.trim() ||
+      "TapRent Website <no-reply@usetaprent.com>";
+
+    if (resendApiKey && toEmail) {
+      const replyTo = contact.includes("@") ? contact : undefined;
+      await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${resendApiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: fromEmail,
+          to: [toEmail],
+          ...(replyTo ? { reply_to: replyTo } : {}),
+          subject: `[TapRent Inquiry ${reference}] New message from ${name}`,
+          text: [
+            `Reference: ${reference}`,
+            `Submitted: ${submittedAt}`,
+            `Name: ${name}`,
+            `Contact: ${contact}`,
+            "",
+            "Message:",
+            description,
+          ].join("\n"),
+        }),
+      }).catch(() => {});
+    }
 
     return NextResponse.json(
       {

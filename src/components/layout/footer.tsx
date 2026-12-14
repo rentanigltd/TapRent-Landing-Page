@@ -1,9 +1,38 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BRAND, getSupportContact } from "@/src/lib/config/env";
+import {
+  BRAND,
+  SOCIAL_LINKS,
+  getAppStoreEnvUrls,
+  getSupportContact,
+} from "@/src/lib/config/env";
+import { AppDownloadBadges } from "@/src/components/ui/app-download-badges";
+import {
+  FacebookIcon,
+  InstagramIcon,
+  TikTokIcon,
+  XSocialIcon,
+  YouTubeIcon,
+} from "@/src/components/ui/icons";
+
+function renderSocialIcon(id: (typeof SOCIAL_LINKS)[number]["id"]) {
+  switch (id) {
+    case "x":
+      return <XSocialIcon className="h-4 w-4" />;
+    case "facebook":
+      return <FacebookIcon className="h-4 w-4" />;
+    case "instagram":
+      return <InstagramIcon className="h-4 w-4" />;
+    case "tiktok":
+      return <TikTokIcon className="h-4 w-4" />;
+    case "youtube":
+      return <YouTubeIcon className="h-4 w-4" />;
+  }
+}
 
 export function Footer() {
   const { email, phone } = getSupportContact();
+  const { iosUrl, androidUrl } = getAppStoreEnvUrls();
 
   return (
     <footer className="border-t border-hairline bg-brand-deep text-white">
@@ -25,6 +54,26 @@ export function Footer() {
             <p className="text-sm leading-relaxed text-white/75">
               {BRAND.description}
             </p>
+            <div className="pt-1">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-white/60">
+                Follow TapRent
+              </p>
+              <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                {SOCIAL_LINKS.map((social) => (
+                  <a
+                    key={social.id}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${social.name} (${social.handle})`}
+                    title={`${social.name}: ${social.handle}`}
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-white/85 transition-colors hover:border-white/35 hover:bg-white/15 hover:text-white"
+                  >
+                    {renderSocialIcon(social.id)}
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
 
           <div>
@@ -121,6 +170,18 @@ export function Footer() {
               </li>
               <li className="pt-1 text-xs leading-relaxed text-white/60">
                 Operated by {BRAND.legalEntity}.
+              </li>
+              <li className="pt-2">
+                <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-white/60">
+                  Get the Mobile App
+                </p>
+                <AppDownloadBadges
+                  iosUrl={iosUrl}
+                  androidUrl={androidUrl}
+                  variant="dark"
+                  size="sm"
+                  align="left"
+                />
               </li>
             </ul>
           </div>

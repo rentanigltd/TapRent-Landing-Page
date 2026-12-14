@@ -1,4 +1,8 @@
-import type { PropertyAddress, PropertyListing } from "@/src/types/property";
+import type {
+  PropertyAddress,
+  PropertyDetailsMap,
+  PropertyListing,
+} from "@/src/types/property";
 
 export function formatCurrency(
   amount: number | undefined | null,
@@ -148,20 +152,172 @@ export function getInitials(name?: string): string {
     .toUpperCase();
 }
 
+function formatAmenityLabel(raw: string): string {
+  return raw
+    .trim()
+    .replace(/[_-]+/g, " ")
+    .replace(/\s+/g, " ")
+    .split(" ")
+    .filter(Boolean)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+    .join(" ")
+    .replace(/\bPop\b/g, "POP")
+    .replace(/\bHvac\b/g, "HVAC")
+    .replace(/\bCctv\b/g, "CCTV")
+    .replace(/\bBq\b/g, "BQ")
+    .replace(/\bAc\b/g, "AC")
+    .replace(/\bWifi\b/g, "Wi-Fi")
+    .replace(/\b24 7\b/g, "24/7");
+}
+
+function collectRawAmenities(
+  raw: unknown,
+  add: (label: string) => void
+): void {
+  if (!raw) return;
+  if (Array.isArray(raw)) {
+    for (const item of raw) {
+      if (typeof item === "string" && item.trim()) {
+        add(formatAmenityLabel(item));
+      } else if (item && typeof item === "object") {
+        collectRawAmenities(item, add);
+      }
+    }
+    return;
+  }
+  if (typeof raw === "object") {
+    for (const [key, value] of Object.entries(raw as Record<string, unknown>)) {
+      if (value === true || value === "true" || value === 1) {
+        add(formatAmenityLabel(key));
+      } else if (Array.isArray(value)) {
+        collectRawAmenities(value, add);
+      } else if (
+        typeof value === "string" &&
+        value.trim() &&
+        value.toLowerCase() !== "false" &&
+        value.toLowerCase() !== "none" &&
+        value !== "0"
+      ) {
+        add(formatAmenityLabel(value));
+      } else if (value && typeof value === "object") {
+        collectRawAmenities(value, add);
+      }
+    }
+  }
+}
+
 export function extractAmenitiesList(
-  amenities: PropertyListing["amenities"]
+  input: PropertyListing | PropertyListing["amenities"]
 ): string[] {
-  if (!amenities) return [];
-  if (Array.isArray(amenities)) {
-    return amenities.filter(
-      (item): item is string => typeof item === "string" && item.trim().length > 0
+  if (!input) return [];
+
+  const result: string[] = [];
+  const seen = new Set<string>();
+  const add = (label: string) => {
+    const clean = label.trim();
+    if (!clean) return;
+    const key = clean.toLowerCase();
+    if (!seen.has(key)) {
+      seen.add(key);
+      result.push(clean);
+    }
+  };
+
+  // Support legacy direct-amenities input
+  if (
+    Array.isArray(input) ||
+    typeof input !== "object" ||
+    !("listing_type" in input)
+  ) {
+    collectRawAmenities(input, add);
+    return result;
+  }
+
+  const property = input as PropertyListing;
+  const details: PropertyDetailsMap =
+    property.details || property.specifications || {};
+
+  // 1. Raw amenities on property or details
+  collectRawAmenities(property.amenities, add);
+  collectRawAmenities(details.amenities, add);
+
+  // 2. Feature arrays in details
+  const featureArrays = [
+    details.interior_features,
+    details.exterior_features,
+    details.security_features,
+    details.fire_safety_equipment,
+    details.potential_uses,
+    details.permitted_uses,
+  ];
+  for (const arr of featureArrays) {
+    collectRawAmenities(arr, add);
+  }
+
+  // 3. Structured boolean & enum specs
+  if (details.is_serviced || property.is_serviced) {
+    add("Serviced Property");
+  }
+
+  const furnishedVal = details.furnished || property.furnished;
+  if (
+    typeof furnishedVal === "string" &&
+    furnishedVal.trim() &&
+    furnishedVal.toLowerCase() !== "unfurnished" &&
+    furnishedVal.toLowerCase() !== "none"
+  ) {
+    add(formatAmenityLabel(furnishedVal));
+  } else if (details.is_furnished || property.is_furnished) {
+    add("Furnished");
+  }
+
+  if (
+    details.has_parking ||
+    (typeof details.parking_spaces === "number" && details.parking_spaces > 0)
+  ) {
+    add(
+      typeof details.parking_spaces === "number" && details.parking_spaces > 0
+        ? `${details.parking_spaces} Parking ${details.parking_spaces === 1 ? "Space" : "Spaces"}`
+        : "Parking Space"
     );
   }
-  return Object.entries(amenities)
-    .filter(([, value]) => Boolean(value))
-    .map(([key]) =>
-      key.replace(/_/g, " ").replace(/\b\w/g, (char) => char.toUpperCase())
-    );
+
+  if (details.is_fenced || property.is_fenced) add("Fenced & Gated");
+  if (details.has_security || property.has_security) add("24/7 Security");
+  if (details.has_swimming_pool || property.has_swimming_pool) add("Swimming Pool");
+  if (details.has_elevator || property.has_elevator) add("Elevator Access");
+  if (details.has_balcony) add("Balcony");
+  if (details.has_bq) add("Boys Quarters (BQ)");
+  if (details.has_main_road_frontage) add("Main Road Frontage");
+
+  if (details.water_source && details.water_source.toLowerCase() !== "none") {
+    add(formatAmenityLabel(details.water_source));
+  }
+  if (details.power_backup && details.power_backup.toLowerCase() !== "none") {
+    add(formatAmenityLabel(details.power_backup));
+  } else if (property.powerSupply && property.powerSupply.toLowerCase() !== "none") {
+    add(`Power: ${formatAmenityLabel(property.powerSupply)}`);
+  }
+  if (details.compound_type && details.compound_type.toLowerCase() !== "none") {
+    add(`${formatAmenityLabel(details.compound_type)} Compound`);
+  }
+  if (details.cooling_system && details.cooling_system.toLowerCase() !== "none") {
+    add(formatAmenityLabel(details.cooling_system));
+  }
+  if (
+    details.internet_infrastructure &&
+    details.internet_infrastructure.toLowerCase() !== "none"
+  ) {
+    add(formatAmenityLabel(details.internet_infrastructure));
+  }
+  if (details.road_access && details.road_access.toLowerCase() !== "none") {
+    add(`Access: ${formatAmenityLabel(details.road_access)}`);
+  }
+  if (details.drainage_system && details.drainage_system.toLowerCase() !== "none") {
+    add(formatAmenityLabel(details.drainage_system));
+  }
+
+  return result;
 }
 
 export function formatShortDate(dateString?: string): string {

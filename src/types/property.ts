@@ -44,10 +44,30 @@ export interface PropertyDetailsMap {
   toilets?: number;
   living_rooms?: number;
   parking_spaces?: number;
+  has_parking?: boolean;
   is_serviced?: boolean;
   is_furnished?: boolean;
+  furnished?: string;
+  is_fenced?: boolean;
+  has_security?: boolean;
   has_bq?: boolean;
   has_swimming_pool?: boolean;
+  has_elevator?: boolean;
+  has_balcony?: boolean;
+  water_source?: string;
+  power_backup?: string;
+  compound_type?: string;
+  cooling_system?: string;
+  internet_infrastructure?: string;
+  road_access?: string;
+  drainage_system?: string;
+  amenities?: Record<string, unknown> | string[];
+  interior_features?: string[];
+  exterior_features?: string[];
+  security_features?: string[];
+  fire_safety_equipment?: string[];
+  potential_uses?: string[];
+  permitted_uses?: string[];
   land_size_sqm?: number;
   plots_count?: number;
   topography?: string;
@@ -55,7 +75,7 @@ export interface PropertyDetailsMap {
   floor_area_sqm?: number;
   commercial_type?: string;
   has_main_road_frontage?: boolean;
-  [key: string]: string | number | boolean | null | undefined;
+  [key: string]: unknown;
 }
 
 export interface PropertyListing {
@@ -77,9 +97,18 @@ export interface PropertyListing {
   legal_disclosures?: PropertyLegalDisclosures;
   property_description?: string;
   is_sponsored?: boolean;
+  is_serviced?: boolean;
+  is_furnished?: boolean;
+  furnished?: string;
+  is_fenced?: boolean;
+  has_security?: boolean;
+  has_swimming_pool?: boolean;
+  has_elevator?: boolean;
+  powerSupply?: string;
   created_at?: string;
   updated_at?: string;
   details?: PropertyDetailsMap;
+  specifications?: PropertyDetailsMap;
   owner?: {
     id?: string;
     full_name?: string;

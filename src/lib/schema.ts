@@ -1,4 +1,9 @@
-import { BRAND, getSiteUrl, getSupportContact } from "@/src/lib/config/env";
+import {
+  BRAND,
+  SOCIAL_LINKS,
+  getSiteUrl,
+  getSupportContact,
+} from "@/src/lib/config/env";
 import {
   formatListingStatus,
   formatLocation,
@@ -19,6 +24,7 @@ export function buildOrganizationSchema() {
     url: siteUrl,
     logo: `${siteUrl}/brand/app-logo.jpg`,
     description: BRAND.description,
+    sameAs: SOCIAL_LINKS.map((item) => item.href),
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer support",
