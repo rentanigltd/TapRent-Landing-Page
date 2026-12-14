@@ -14,6 +14,7 @@ export interface PropertyLocation {
   longitude?: number;
   estate_name?: string;
   neighborhood?: string;
+  landmark?: string;
 }
 
 export interface PropertyImages {
@@ -118,6 +119,8 @@ export interface PropertyListing {
 }
 
 export interface PropertyDetail extends PropertyListing {
+  inspection_fee?: number;
+  pricing_model?: string;
   caution_fee?: number;
   caution_deposit?: number;
   service_charge?: number;
@@ -129,6 +132,7 @@ export interface PropertyDetail extends PropertyListing {
   utility_levy_cost?: number;
   total_package_price?: number;
   price_breakdown?: Record<string, number>;
+  other_specifications?: { custom_category?: string; [key: string]: unknown };
 }
 
 export interface PropertiesListPayload {

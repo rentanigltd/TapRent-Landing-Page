@@ -148,13 +148,46 @@ export async function PropertyDetailView({
   const isHostVerified =
     landlordRes?.ok && landlordRes.data.verification_status === "verified";
 
+  const pb = property.price_breakdown || {};
+  const resolvedServiceCharge = property.service_charge ?? pb.service_charge;
+  const resolvedCaution =
+    property.caution_fee ?? property.caution_deposit ?? pb.caution_deposit ?? pb.caution_fee;
+  const resolvedLegalFee =
+    property.legal_fee ??
+    pb.legal_fee ??
+    (typeof property.legal_fee_percent === "number" && property.legal_fee_percent > 0 && property.price > 0
+      ? Math.round((property.price * property.legal_fee_percent) / 100)
+      : undefined);
+  const resolvedAgencyFee =
+    property.agency_fee ??
+    pb.agency_fee ??
+    (typeof property.agency_fee_percent === "number" && property.agency_fee_percent > 0 && property.price > 0
+      ? Math.round((property.price * property.agency_fee_percent) / 100)
+      : undefined);
+  const resolvedUtility =
+    property.utility_cost ?? property.utility_levy_cost ?? pb.utility_cost ?? pb.utility_levy_cost;
+  const resolvedInspectionFee = property.inspection_fee ?? pb.inspection_fee;
+
   const feeRows = [
     { label: "Base price", amount: property.price },
-    { label: "Service charge", amount: property.service_charge },
-    { label: "Caution fee", amount: property.caution_fee ?? property.caution_deposit },
-    { label: "Legal fee", amount: property.legal_fee },
-    { label: "Agency fee", amount: property.agency_fee },
-    { label: "Utility cost", amount: property.utility_cost ?? property.utility_levy_cost },
+    { label: "Service charge", amount: resolvedServiceCharge },
+    { label: "Caution fee", amount: resolvedCaution },
+    {
+      label:
+        typeof property.legal_fee_percent === "number" && property.legal_fee_percent > 0
+          ? `Legal fee (${property.legal_fee_percent}%)`
+          : "Legal fee",
+      amount: resolvedLegalFee,
+    },
+    {
+      label:
+        typeof property.agency_fee_percent === "number" && property.agency_fee_percent > 0
+          ? `Agency fee (${property.agency_fee_percent}%)`
+          : "Agency fee",
+      amount: resolvedAgencyFee,
+    },
+    { label: "Utility cost", amount: resolvedUtility },
+    { label: "Inspection fee", amount: resolvedInspectionFee },
   ].filter((row) => typeof row.amount === "number" && row.amount > 0);
 
   const appInspectUrl = getAppUrl(`/properties/${encodeURIComponent(property.id)}`);
@@ -215,6 +248,11 @@ export async function PropertyDetailView({
               <MapPinIcon className="h-4 w-4 shrink-0 text-ash" />
               <span>{location}</span>
             </p>
+            {property.location?.landmark && (
+              <p className="mt-1 text-xs font-medium text-brand-dark">
+                Landmark: {property.location.landmark}
+              </p>
+            )}
           </div>
 
           {property.property_description && (

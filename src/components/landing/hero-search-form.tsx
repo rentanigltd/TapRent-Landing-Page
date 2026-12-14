@@ -13,7 +13,21 @@ export function HeroSearchForm() {
 
   function buildParams() {
     const params = new URLSearchParams();
-    if (search.trim()) params.set("search", search.trim());
+    const raw = search.trim();
+    if (raw) {
+      let remaining = raw;
+      const bedMatch = remaining.match(/\b(\d+)\s*(?:bed(?:room)?s?|br\b)\b/i);
+      if (bedMatch) {
+        params.set("bedrooms", bedMatch[1]);
+        remaining = remaining.replace(/\b(\d+)\s*(?:bed(?:room)?s?|br\b)\b/i, " ").trim();
+      } else if (/\bself[\s-]*(?:contain(?:ed)?|con)\b/i.test(remaining)) {
+        params.set("bedrooms", "1");
+        if (!listingType) params.set("listing_type", "apartment");
+      }
+      if (remaining) {
+        params.set("search", remaining);
+      }
+    }
     if (listingType) params.set("listing_type", listingType);
     if (state) params.set("state", state);
     return params;

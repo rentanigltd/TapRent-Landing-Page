@@ -111,7 +111,8 @@ export function getPropertyTitle(property: PropertyListing): string {
     formatSubtypeLabel(property.details?.apartment_type) ||
     formatSubtypeLabel(property.details?.commercial_type) ||
     formatSubtypeLabel(property.details?.office_type) ||
-    formatSubtypeLabel(property.details?.warehouse_type);
+    formatSubtypeLabel(property.details?.warehouse_type) ||
+    formatSubtypeLabel(property.details?.custom_category);
 
   const typeLabel = subtypeLabel || formatListingType(property.listing_type);
   const beds = property.details?.bedrooms;
