@@ -62,12 +62,16 @@ export const SOCIAL_LINKS = [
 ] as const;
 
 export function getAppStoreEnvUrls(): {
-  iosUrl: string | null;
-  androidUrl: string | null;
+  iosUrl: string;
+  androidUrl: string;
 } {
   return {
-    iosUrl: process.env.NEXT_PUBLIC_IOS_APP_URL?.trim() || null,
-    androidUrl: process.env.NEXT_PUBLIC_ANDROID_APP_URL?.trim() || null,
+    iosUrl:
+      process.env.NEXT_PUBLIC_IOS_APP_URL?.trim() ||
+      "https://apps.apple.com/app/taprent",
+    androidUrl:
+      process.env.NEXT_PUBLIC_ANDROID_APP_URL?.trim() ||
+      "https://play.google.com/store/apps/details?id=com.taprent.mobileapp",
   };
 }
 
