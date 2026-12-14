@@ -68,29 +68,19 @@ export default function HomePage() {
               artisans, and generate lawyer-reviewed estate documents—all in one place.
             </p>
 
-            {/* Top Urgent Action Buttons */}
+            {/* Store Download Buttons & Explore Action */}
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              {registerUrl ? (
-                <a
-                  href={registerUrl}
-                  className="inline-flex min-h-[50px] items-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-black/25 transition-colors hover:bg-brand-dark"
-                >
-                  Create Your Free Account Now!
-                  <ArrowRightIcon className="h-4 w-4" />
-                </a>
-              ) : (
-                <Link
-                  href="/#get-started"
-                  className="inline-flex min-h-[50px] items-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-black/25 transition-colors hover:bg-brand-dark"
-                >
-                  Create Your Free Account Now!
-                  <ArrowRightIcon className="h-4 w-4" />
-                </Link>
-              )}
+              <AppDownloadBadges
+                iosUrl={iosUrl}
+                androidUrl={androidUrl}
+                variant="dark"
+                size="md"
+                align="left"
+              />
 
               <Link
                 href="/properties"
-                className="inline-flex min-h-[50px] items-center gap-2 rounded-xl border border-white/40 bg-[#061A11]/45 px-6 py-3 text-sm font-semibold text-white shadow-sm backdrop-blur-md transition-colors hover:bg-[#061A11]/65"
+                className="inline-flex min-h-[54px] items-center gap-2 rounded-xl border border-white/40 bg-[#061A11]/45 px-6 py-3 text-sm font-semibold text-white shadow-sm backdrop-blur-md transition-colors hover:bg-[#061A11]/65"
               >
                 Explore Live Properties
               </Link>
@@ -411,42 +401,12 @@ export default function HomePage() {
               Ready to make your next move with {BRAND.name}?
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/85">
-              Create your free account in minutes to save listings, set property match alerts,
-              book verified inspections, or put your properties in front of active seekers today.
+              Download the {BRAND.name} mobile app in minutes to save listings, set property match
+              alerts, book verified inspections, or put your properties in front of active seekers
+              today.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              {registerUrl ? (
-                <a
-                  href={registerUrl}
-                  className="inline-flex min-h-[50px] items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-brand transition-colors hover:bg-brand-pale"
-                >
-                  Create Your Free Account Now!
-                  <ArrowRightIcon className="h-4 w-4" />
-                </a>
-              ) : (
-                <Link
-                  href="/support"
-                  className="inline-flex min-h-[50px] items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-brand transition-colors hover:bg-brand-pale"
-                >
-                  Create Your Free Account Now!
-                  <ArrowRightIcon className="h-4 w-4" />
-                </Link>
-              )}
-
-              <Link
-                href="/properties"
-                className="inline-flex min-h-[50px] items-center gap-2 rounded-xl border border-white/30 bg-brand-dark/50 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
-              >
-                Explore Properties
-                <ArrowRightIcon className="h-4 w-4" />
-              </Link>
-            </div>
-
-            <div className="mt-8 border-t border-white/20 pt-7">
-              <p className="mb-3.5 text-xs font-semibold uppercase tracking-wider text-white/80">
-                Download the TapRent Mobile App
-              </p>
+            <div className="mt-8 flex flex-col items-center justify-center gap-4">
               <AppDownloadBadges
                 iosUrl={iosUrl}
                 androidUrl={androidUrl}
@@ -454,6 +414,14 @@ export default function HomePage() {
                 size="md"
                 align="center"
               />
+
+              <Link
+                href="/properties"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border border-white/30 bg-brand-dark/50 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
+              >
+                Explore Properties
+                <ArrowRightIcon className="h-4 w-4" />
+              </Link>
             </div>
           </div>
         </div>

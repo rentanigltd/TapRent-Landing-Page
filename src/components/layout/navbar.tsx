@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { BRAND, getAppUrl } from "@/src/lib/config/env";
+import { BRAND, getAppStoreEnvUrls, getAppUrl } from "@/src/lib/config/env";
 import { OUR_SERVICES } from "@/src/content/landing";
+import { AppDownloadBadges } from "@/src/components/ui/app-download-badges";
 import { ChevronDownIcon, CloseIcon, MenuIcon } from "@/src/components/ui/icons";
 
 const NAV_LINKS = [
@@ -21,7 +22,7 @@ export function Navbar() {
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const loginUrl = getAppUrl("/login");
-  const registerUrl = getAppUrl("/register");
+  const { iosUrl, androidUrl } = getAppStoreEnvUrls();
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -158,21 +159,13 @@ export function Navbar() {
             </Link>
           )}
 
-          {registerUrl ? (
-            <a
-              href={registerUrl}
-              className="inline-flex min-h-[44px] items-center rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
-            >
-              Create Free Account
-            </a>
-          ) : (
-            <Link
-              href="/#get-started"
-              className="inline-flex min-h-[44px] items-center rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
-            >
-              Create Free Account
-            </Link>
-          )}
+          <AppDownloadBadges
+            iosUrl={iosUrl}
+            androidUrl={androidUrl}
+            variant="light"
+            size="sm"
+            align="left"
+          />
         </div>
 
         <button
@@ -278,13 +271,15 @@ export function Navbar() {
                 Log In
               </Link>
             )}
-            <Link
-              href={registerUrl ?? "/#get-started"}
-              onClick={() => setMenuOpen(false)}
-              className="flex min-h-[44px] items-center justify-center rounded-xl bg-brand px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
-            >
-              Create Your Free Account Now!
-            </Link>
+            <div className="pt-1" onClick={() => setMenuOpen(false)}>
+              <AppDownloadBadges
+                iosUrl={iosUrl}
+                androidUrl={androidUrl}
+                variant="light"
+                size="sm"
+                align="left"
+              />
+            </div>
           </div>
         </nav>
       )}

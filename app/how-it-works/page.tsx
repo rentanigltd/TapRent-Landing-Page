@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HOW_IT_WORKS_STEPS, PROBLEMS, TRUST_PILLARS } from "@/src/content/landing";
-import { BRAND, getAppUrl } from "@/src/lib/config/env";
+import { BRAND, getAppStoreEnvUrls } from "@/src/lib/config/env";
+import { AppDownloadBadges } from "@/src/components/ui/app-download-badges";
 import { ArrowRightIcon, ShieldCheckIcon } from "@/src/components/ui/icons";
 
 export const metadata: Metadata = {
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default function HowItWorksPage() {
-  const registerUrl = getAppUrl("/register");
+  const { iosUrl, androidUrl } = getAppStoreEnvUrls();
 
   return (
     <div className="bg-canvas">
@@ -117,18 +118,16 @@ export default function HowItWorksPage() {
           </div>
 
           <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
-            {registerUrl ? (
-              <a
-                href={registerUrl}
-                className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
-              >
-                Create Your Free Account Now!
-                <ArrowRightIcon className="h-4 w-4" />
-              </a>
-            ) : null}
+            <AppDownloadBadges
+              iosUrl={iosUrl}
+              androidUrl={androidUrl}
+              variant="light"
+              size="md"
+              align="center"
+            />
             <Link
               href="/properties"
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-input-border bg-card px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-subtle"
+              className="inline-flex min-h-[54px] items-center gap-2 rounded-xl border border-input-border bg-card px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-subtle"
             >
               Explore Properties
               <ArrowRightIcon className="h-4 w-4" />

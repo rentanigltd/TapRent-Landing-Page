@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { OUR_SERVICES, PERSONAS } from "@/src/content/landing";
-import { BRAND, getAppUrl } from "@/src/lib/config/env";
+import { BRAND, getAppStoreEnvUrls, getAppUrl } from "@/src/lib/config/env";
+import { AppDownloadBadges } from "@/src/components/ui/app-download-badges";
 import { ArrowRightIcon, CheckCircleIcon } from "@/src/components/ui/icons";
 
 export const metadata: Metadata = {
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 
 export default function ServicesPage() {
   const registerUrl = getAppUrl("/register");
+  const { iosUrl, androidUrl } = getAppStoreEnvUrls();
 
   return (
     <div className="bg-canvas">
@@ -28,27 +30,17 @@ export default function ServicesPage() {
             Explore every service built into {BRAND.name}. Jump directly to the tools designed for
             tenants, landlords, agents, and skilled service providers.
           </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            {registerUrl ? (
-              <a
-                href={registerUrl}
-                className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-brand transition-colors hover:bg-brand-pale"
-              >
-                Create Your Free Account Now!
-                <ArrowRightIcon className="h-4 w-4" />
-              </a>
-            ) : (
-              <Link
-                href="/support"
-                className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-brand transition-colors hover:bg-brand-pale"
-              >
-                Create Your Free Account Now!
-                <ArrowRightIcon className="h-4 w-4" />
-              </Link>
-            )}
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <AppDownloadBadges
+              iosUrl={iosUrl}
+              androidUrl={androidUrl}
+              variant="dark"
+              size="md"
+              align="left"
+            />
             <Link
               href="/properties"
-              className="inline-flex min-h-[48px] items-center rounded-xl border border-white/25 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/20"
+              className="inline-flex min-h-[54px] items-center rounded-xl border border-white/25 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/20"
             >
               Explore Live Properties
             </Link>

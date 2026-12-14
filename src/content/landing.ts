@@ -317,7 +317,7 @@ export const OUR_SERVICES: ServiceItem[] = [
       "Share your personal TapRent referral code with friends, agents, landlords, and artisans and earn rewards on every qualifying activity.",
     details:
       "Track your referrals and earnings directly from your TapRent wallet with transparent ledger records and straightforward payouts.",
-    ctaLabel: "Create Your Free Account Now!",
+    ctaLabel: "Download the TapRent App",
     ctaHref: "/#get-started",
   },
   {
@@ -341,7 +341,7 @@ export const OUR_SERVICES: ServiceItem[] = [
       "Organise active leases, rent histories, service tickets, and tenant communications in one structured portal.",
     details:
       "Review tenancy applications, track active units, receive tenant maintenance tickets with full context, and keep every lease record accessible whenever you need it.",
-    ctaLabel: "Create Your Free Account Now!",
+    ctaLabel: "Download the TapRent App",
     ctaHref: "/#get-started",
   },
   {
@@ -365,7 +365,7 @@ export const OUR_SERVICES: ServiceItem[] = [
       "Showcase your verified agency profile, active portfolio, and client reviews so landlords and seekers hire you directly.",
     details:
       "Stand out in the TapRent Agent Directory, coordinate batch inspection schedules, and grow your client pipeline without losing leads in scattered chats.",
-    ctaLabel: "Create Your Free Account Now!",
+    ctaLabel: "Download the TapRent App",
     ctaHref: "/#get-started",
   },
   {
@@ -389,7 +389,7 @@ export const OUR_SERVICES: ServiceItem[] = [
       "Generate tenancy agreements, notices to quit, notices of owner's intention, and final notices reviewed and stamped by licensed legal practitioners.",
     details:
       "Pay-as-you-go with transparent split legal and platform fees—no advance credit bundles required. TapRent connects you with independent legal practitioners for review and stamping.",
-    ctaLabel: "Create Your Free Account Now!",
+    ctaLabel: "Download the TapRent App",
     ctaHref: "/#get-started",
   },
   {
@@ -401,7 +401,7 @@ export const OUR_SERVICES: ServiceItem[] = [
       "Keep rent receipts, property inventory checklists, guarantor forms, and stamped tenancy agreements securely stored in your Document Vault.",
     details:
       "Access verified digital records anytime from your account so neither landlords nor tenants lose critical proof of payment or lease terms.",
-    ctaLabel: "Create Your Free Account Now!",
+    ctaLabel: "Download the TapRent App",
     ctaHref: "/#get-started",
   },
   {

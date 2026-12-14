@@ -1,5 +1,6 @@
 {
   "/page": "app/page.js",
   "/properties/[id]/page": "app/properties/[id]/page.js",
-  "/properties/page": "app/properties/page.js"
+  "/properties/page": "app/properties/page.js",
+  "/support/page": "app/support/page.js"
 }
