@@ -14,16 +14,16 @@ export interface LegalSection {
 }
 
 export const LEGAL_META = {
-  company: 'RENTA Nig. Ltd (operating as "TapRent")',
-  effectiveDate: "12/01/2026",
-  lastUpdated: "12/01/2026",
+  company: "TapRent Nig. Ltd",
+  effectiveDate: "01/01/2027",
+  lastUpdated: "01/01/2027",
   registeredAddress: "6 OG Street, Budo Osin, Ilorin East LGA",
   email: "support@usetaprent.com",
   website: "https://www.usetaprent.com",
 } as const;
 
 export const TERMS_PREAMBLE =
-  'RENTA Nig. Ltd, operating as TapRent ("TapRent", "RENTA", "we", "us" or "our"), together with our affiliates, provides a variety of featured services that you can enjoy on our platform. We respect the privacy of individuals who use the TapRent website, mobile application, platform and related services (collectively, the "TapRent Platform" or "Platform"). Therefore, these Terms of Use cover your access to and use of our services.';
+  'TapRent Nig. Ltd ("TapRent", "we", "us" or "our"), together with our affiliates, provides a variety of featured services that you can enjoy on our platform. We respect the privacy of individuals who use the TapRent website, mobile application, platform and related services (collectively, the "TapRent Platform" or "Platform"). Therefore, these Terms of Use cover your access to and use of our services.';
 
 export const TERMS_SECTIONS: LegalSection[] = [
   {
@@ -39,7 +39,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
     number: "2.0",
     title: "About TapRent",
     paragraphs: [
-      "TapRent is an online property platform designed to connect four principal categories of users:",
+      "TapRent is an online property marketing platform designed to connect four principal categories of users:",
     ],
     bullets: [
       "Landlords – property owners or persons authorized to list properties;",
@@ -71,7 +71,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
     number: "5.0",
     title: "Indemnification",
     paragraphs: [
-      "You agree to indemnify, defend, and hold harmless RENTA Nig. Ltd (TapRent), its affiliates, and their respective directors, officers, employees, and agents from any and all claims and demands made by any third party due to or arising out of: (a) your access to or use of the Services; (b) your breach of these Terms of Use; (c) your violation of any law or the rights of a third party; (d) any dispute or issue between you and any third party; (e) any user content you upload to, or otherwise make available through, our Services; (f) your willful misconduct; and (g) any other party's access to or use of the Services using your account and password. TapRent reserves the right, at its own expense, to assume the exclusive defense and control of any matter otherwise subject to indemnification by you, and in that case, you agree to cooperate with RENTA Nig. Ltd's defense of that claim.",
+      "You agree to indemnify, defend, and hold harmless TapRent Nig. Ltd, its affiliates, and their respective directors, officers, employees, and agents from any and all claims and demands made by any third party due to or arising out of: (a) your access to or use of the Services; (b) your breach of these Terms of Use; (c) your violation of any law or the rights of a third party; (d) any dispute or issue between you and any third party; (e) any user content you upload to, or otherwise make available through, our Services; (f) your willful misconduct; and (g) any other party's access to or use of the Services using your account and password. TapRent Nig. Ltd reserves the right, at its own expense, to assume the exclusive defense and control of any matter otherwise subject to indemnification by you, and in that case, you agree to cooperate with TapRent Nig. Ltd's defense of that claim.",
     ],
   },
   {
@@ -79,9 +79,19 @@ export const TERMS_SECTIONS: LegalSection[] = [
     number: "6.0",
     title: "Limitation of Liabilities & Exclusive Remedies",
     paragraphs: [
-      "IN NO EVENT WILL TAPRENT (RENTA NIG. LTD) OR ANY OF ITS AFFILIATES BE LIABLE FOR ANY INDIRECT, CONSEQUENTIAL, SPECIAL, INCIDENTAL, OR PUNITIVE DAMAGES (INCLUDING DAMAGES FOR LOSS OF PROFITS, GOODWILL, OR ANY OTHER INTANGIBLE LOSS) ARISING OUT OF, BASED ON, OR RESULTING FROM THESE TERMS OF USE OR YOUR USE OR ACCESS, OR INABILITY TO USE OR ACCESS, THE SERVICES OR ANY MATERIALS ON THE SERVICES, WHETHER BASED ON: (A) BREACH OF CONTRACT; (B) BREACH OF WARRANTY; (C) NEGLIGENCE; OR (D) ANY OTHER CAUSE OF ACTION, EVEN IF TAPRENT HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.",
+      "IN NO EVENT WILL TAPRENT NIG. LTD OR ANY OF ITS AFFILIATES BE LIABLE FOR ANY INDIRECT, CONSEQUENTIAL, SPECIAL, INCIDENTAL, OR PUNITIVE DAMAGES (INCLUDING DAMAGES FOR LOSS OF PROFITS, GOODWILL, OR ANY OTHER INTANGIBLE LOSS) ARISING OUT OF, BASED ON, OR RESULTING FROM THESE TERMS OF USE OR YOUR USE OR ACCESS, OR INABILITY TO USE OR ACCESS, THE SERVICES OR ANY MATERIALS ON THE SERVICES, WHETHER BASED ON: (A) BREACH OF CONTRACT; (B) BREACH OF WARRANTY; (C) NEGLIGENCE; OR (D) ANY OTHER CAUSE OF ACTION, EVEN IF TAPRENT HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.",
       "TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, TAPRENT ASSUMES NO LIABILITY OR RESPONSIBILITY FOR ANY (I) ERRORS, MISTAKES, OR INACCURACIES OF SERVICES OR PRODUCTS ADVERTISED; (II) PERSONAL INJURY OR EMOTIONAL DAMAGES RESULTING FROM YOUR ACCESS TO OR USE OF THE SERVICES; (III) ANY UNAUTHORIZED ACCESS TO OR USE OF OUR SECURE SERVERS AND/OR ANY AND ALL PERSONAL INFORMATION STORED THEREIN; (IV) ANY INTERRUPTION OR CESSATION OF TRANSMISSION TO OR FROM THE SERVICES; (V) ANY BUGS, VIRUSES, TROJAN HORSES, OR THE LIKE THAT MAY BE TRANSMITTED TO OR THROUGH OUR SERVICES BY ANY THIRD PARTY; (VI) ANY ERRORS OR OMISSIONS IN ANY MATERIALS OR FOR ANY LOSS OR DAMAGE INCURRED AS A RESULT OF THE USE OF ANY CONTENTS POSTED, EMAILED, TRANSMITTED, OR OTHERWISE MADE AVAILABLE THROUGH THE SERVICES; OR (VII) USER MATERIALS OR THE DEFAMATORY, OFFENSIVE, OR ILLEGAL CONDUCT OF ANY THIRD PARTY.",
       "THE AGGREGATE LIABILITY OF TAPRENT AND ANY OF ITS AFFILIATES TO YOU FOR ALL CLAIMS ARISING OUT OF OR RELATING TO THE USE OF, OR INABILITY TO USE, ANY PORTION OF THE SERVICES OR OTHERWISE UNDER THESE TERMS OF USE, WHETHER UNDER CONTRACT, TORT, OR OTHERWISE, IS LIMITED TO THE AMOUNT YOU HAVE PAID TO TAPRENT FOR THE SERVICES IN THE 6 MONTHS PRIOR TO THE EVENTS OR CIRCUMSTANCES GIVING RISE TO THE CLAIMS. SOME JURISDICTIONS DO NOT ALLOW THE EXCLUSION OR LIMITATION OF LIABILITY FOR CONSEQUENTIAL DAMAGES. ACCORDINGLY, THE ABOVE LIMITATIONS MAY NOT APPLY TO YOU. EACH PROVISION OF THESE TERMS OF USE THAT PROVIDES FOR A LIMITATION OF LIABILITY, DISCLAIMER OF WARRANTIES, OR EXCLUSION OF DAMAGES IS INTENDED TO AND DOES ALLOCATE THE RISKS BETWEEN THE PARTIES UNDER THESE TERMS. THIS ALLOCATION IS AN ESSENTIAL ELEMENT OF THE AGREEMENT OF THE PARTIES. THE LIMITATIONS IN THIS SECTION WILL APPLY EVEN IF ANY LIMITED REMEDY FAILS ITS ESSENTIAL PURPOSE.",
+    ],
+    subSections: [
+      {
+        heading: "6.1 Software / Platform / Third-Party Service Disclaimer",
+        paragraphs: [
+          'TapRent Nig. Ltd ("the Company") is a real estate technology platform. The Company is not a law firm, does not practice law, and does not provide legal advice, legal opinions, or direct legal drafting services.',
+          "All automated document templates, intake forms, and informational materials available on or generated by this platform are for administrative and educational facilitation only. Any subsequent human review, modification, or professional endorsement of a document is performed exclusively by independent, licensed legal practitioners enrolled at the Supreme Court of Nigeria.",
+          "The Company acts solely as a technology intermediary to facilitate connections between users and independent lawyers or other third-party companies. The Company assumes no liability for the professional advice, document accuracy, or legal services rendered by such independent legal or non-legal practitioners, or for any outcomes resulting from the use of documents generated through the platform. Use of this platform does not establish an attorney-client relationship between the user and the Company.",
+        ],
+      },
     ],
   },
   {
@@ -98,7 +108,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
         heading:
           "7.1 Dispute Resolution Agreement (Including Mandatory Informal Dispute Resolution and Arbitration Terms)",
         paragraphs: [
-          'This is a binding legal agreement ("Agreement") between You and TapRent (RENTA Nig. Ltd) and its past, present, and future parents, subsidiaries, affiliates, and related entities (both domestic and foreign), as well as all of their respective officers, agents, employees, representatives, predecessors in interest, successors, and assigns ("TapRent"). Please review the Agreement carefully. It affects Your rights. Electronic acceptance of the Agreement, use of our services, or continued patronage of all our features constitutes acceptance of this Agreement regardless of whether You are the original owner of the account, user, or other recipient of the account. You agree that all users or explorers of our services are subject to and agree to be bound by the Agreement. If You are the parent or guardian of a minor user or recipient of our services, You agree to the Agreement on their behalf. In the event of a conflict between the Agreement and any other applicable terms with TapRent, the Agreement shall govern.',
+          'This is a binding legal agreement ("Agreement") between You and TapRent Nig. Ltd and its past, present, and future parents, subsidiaries, affiliates, and related entities (both domestic and foreign), as well as all of their respective officers, agents, employees, representatives, predecessors in interest, successors, and assigns ("TapRent"). Please review the Agreement carefully. It affects Your rights. Electronic acceptance of the Agreement, use of our services, or continued patronage of all our features constitutes acceptance of this Agreement regardless of whether You are the original owner of the account, user, or other recipient of the account. You agree that all users or explorers of our services are subject to and agree to be bound by the Agreement. If You are the parent or guardian of a minor user or recipient of our services, You agree to the Agreement on their behalf. In the event of a conflict between the Agreement and any other applicable terms with TapRent, the Agreement shall govern.',
         ],
       },
     ],
@@ -153,7 +163,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
     number: "13.0",
     title: "Third-Party Materials Disclaimer",
     paragraphs: [
-      "TAPRENT (RENTA NIG. LTD) DISCLAIMS ANY RESPONSIBILITY FOR ANY DISCLOSURE OF INFORMATION OR ANY OTHER PRACTICES OF ANY THIRD-PARTY MATERIALS PROVIDER. TAPRENT EXPRESSLY DISCLAIMS ANY WARRANTY REGARDING WHETHER YOUR PERSONAL INFORMATION IS CAPTURED BY ANY THIRD-PARTY MATERIALS PROVIDER OR THE USE TO WHICH SUCH PERSONAL INFORMATION MAY BE PUT BY SUCH THIRD-PARTY MATERIALS PROVIDER.",
+      "TAPRENT NIG. LTD DISCLAIMS ANY RESPONSIBILITY FOR ANY DISCLOSURE OF INFORMATION OR ANY OTHER PRACTICES OF ANY THIRD-PARTY MATERIALS PROVIDER. TAPRENT EXPRESSLY DISCLAIMS ANY WARRANTY REGARDING WHETHER YOUR PERSONAL INFORMATION IS CAPTURED BY ANY THIRD-PARTY MATERIALS PROVIDER OR THE USE TO WHICH SUCH PERSONAL INFORMATION MAY BE PUT BY SUCH THIRD-PARTY MATERIALS PROVIDER.",
     ],
   },
 ];
@@ -164,11 +174,11 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     number: "14.0",
     title: "Data Controller",
     paragraphs: [
-      "RENTA Nig. Ltd (operating as TapRent) is responsible for the personal information processed through the TapRent Platform, subject to the role of third-party service providers and other parties who may independently process information.",
+      "TapRent Nig. Ltd is responsible for the personal information processed through the TapRent Platform, subject to the role of third-party service providers and other parties who may independently process information.",
       "TapRent will process personal information in accordance with applicable Nigerian data-protection laws and regulations.",
     ],
     bullets: [
-      'Company: RENTA Nig. Ltd (operating as "TapRent")',
+      "Company: TapRent Nig. Ltd",
       "Registered Address: 6 OG Street, Budo Osin, Ilorin East LGA",
       "Email / Privacy & Data Protection Contact: support@usetaprent.com",
       "Website / App: https://www.usetaprent.com",
@@ -468,6 +478,68 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     ],
   },
   {
+    id: "subscription-and-refund-policy",
+    number: "24.01",
+    title: "Subscription and Refund Policy",
+    subSections: [
+      {
+        heading: "1. Monthly Subscription Refunds",
+        paragraphs: [
+          "Monthly subscription cancellations are eligible for prorated refunds based on the unused portion of the subscription period, subject to verification and applicable terms. Refund requests must be submitted through customer support.",
+        ],
+      },
+      {
+        heading: "2. Pay-As-You-Go Services",
+        paragraphs: [
+          "Payments made for pay-as-you-go services are strictly non-refundable once the requested service has been initiated or delivered, except where a duplicate payment, technical failure, or platform error is verified.",
+        ],
+      },
+      {
+        heading: "3. Unsuccessful Withdrawals",
+        paragraphs: [
+          "Failed or unsuccessful withdrawals are refundable where the customer provides sufficient supporting evidence and the Platform's Customer Support team successfully verifies the transaction failure. Verified amounts will be refunded or credited to the customer's account.",
+        ],
+      },
+      {
+        heading: "4. Duplicate and Erroneous Payments",
+        paragraphs: [
+          "Duplicate charges or payments made in error due to a verified system malfunction will be eligible for a refund.",
+        ],
+      },
+      {
+        heading: "5. Refund Processing",
+        paragraphs: [
+          "Approved refunds will be processed through the original payment method or credited to the customer's platform wallet, where applicable. Processing timelines may depend on the payment provider or financial institution.",
+        ],
+      },
+      {
+        heading: "6. Subscription Cancellation and Renewal",
+        paragraphs: [
+          "Users may cancel subscriptions at any time. Cancellation prevents subsequent automatic renewals but does not automatically guarantee a full refund.",
+        ],
+      },
+      {
+        heading: "7. Abuse and Misuse",
+        paragraphs: [
+          "The Platform reserves the right to reject fraudulent, abusive, unsupported, or misleading refund claims and may suspend accounts involved in payment manipulation.",
+        ],
+      },
+      {
+        heading: "8. Policy Amendments",
+        paragraphs: [
+          "The Platform reserves the right to modify this policy when necessary. Any changes will be communicated through the Platform, and continued use of the services constitutes acceptance of the revised policy, subject to applicable law.",
+        ],
+      },
+      {
+        heading: "9. Refund Request Window & Customer Support",
+        paragraphs: [
+          "All refund requests must be submitted within fourteen (14) calendar days from the date of the relevant transaction. Requests submitted after this period may be declined, except where otherwise required by applicable law.",
+          "Customer Support: All refund and payment-related complaints must be submitted through the Platform's designated customer support channels. Nothing in this policy shall limit any consumer rights or refund entitlements provided under applicable law.",
+        ],
+      },
+    ],
+  },
+  {
     id: "data-security",
     number: "25.0",
     title: "Data Security",
@@ -537,7 +609,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     title: "Third-Party Websites and Services",
     paragraphs: [
       "The Platform may contain links, integrations or references to third-party websites, applications or services. TapRent does not control the privacy practices of third parties. Users should review the privacy policies of those third parties before providing personal information to them.",
-      "By accepting these user policies, users agree to NOT hold TapRent (RENTA Nig. Ltd) responsible for any damages caused by or through any third-party platforms or entities.",
+      "By accepting these user policies, users agree to NOT hold TapRent Nig. Ltd responsible for any damages caused by or through any third-party platforms or entities.",
     ],
   },
   {
@@ -587,8 +659,21 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     number: "34.0",
     title: "Changes to This Privacy Policy",
     paragraphs: [
-      "TapRent reserves the right to update this Privacy Policy from time to time to reflect changes in the Platform, new features, changes in applicable law, changes in technology, or changes in our data processing practices.",
-      'The updated version will be published through the Platform with a revised "Last Updated" date. Where required by law, TapRent will provide additional notice or obtain consent.',
+      "By using this Platform, you agree and acknowledge that TapRent reserves all rights to update or amend these Terms of Use and Privacy Policy from time to time to reflect:",
+    ],
+    bullets: [
+      "Changes in the Platform;",
+      "New features;",
+      "Changes in applicable law;",
+      "Changes in technology; or",
+      "Changes in our data processing practices.",
+    ],
+    subSections: [
+      {
+        paragraphs: [
+          'Such updates may be made without prior notice or consent from our platform users or any affiliated third-party entities. The updated version will be published through the Platform with a revised "Last Updated" date. Where required by law, TapRent will provide additional notice or obtain consent.',
+        ],
+      },
     ],
   },
   {
@@ -599,7 +684,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
       "Questions, requests or complaints concerning privacy or personal information should be directed to:",
     ],
     bullets: [
-      'Company: RENTA Nig. Ltd (operating as "TapRent")',
+      "Company: TapRent Nig. Ltd",
       "Privacy / Data Protection Contact: support@usetaprent.com",
       "Registered Address: 6 OG Street, Budo Osin, Ilorin East LGA",
     ],

@@ -5,7 +5,7 @@ import { LegalDocumentView } from "@/src/components/legal/legal-document-view";
 
 export const metadata: Metadata = {
   title: "Terms of Use",
-  description: `Official Terms of Use governing access to ${BRAND.name}, operated by RENTA Nig. Ltd.`,
+  description: `Official Terms of Use governing access to ${BRAND.name}, operated by TapRent Nig. Ltd.`,
   alternates: {
     canonical: "/terms",
   },
