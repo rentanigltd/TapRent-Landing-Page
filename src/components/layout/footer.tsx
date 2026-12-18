@@ -134,6 +134,11 @@ export function Footer() {
                   Privacy Policy
                 </Link>
               </li>
+              <li>
+                <Link href="/delete-account" className="text-white/80 transition-colors hover:text-white">
+                  Delete Account
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -197,6 +202,9 @@ export function Footer() {
             </Link>
             <Link href="/privacy" className="transition-colors hover:text-white">
               Privacy Policy
+            </Link>
+            <Link href="/delete-account" className="transition-colors hover:text-white">
+              Delete Account
             </Link>
           </div>
         </div>

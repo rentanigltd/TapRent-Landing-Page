@@ -1,6 +1,4 @@
 {
-  "/page": "app/page.js",
-  "/privacy/page": "app/privacy/page.js",
-  "/support/page": "app/support/page.js",
-  "/terms/page": "app/terms/page.js"
+  "/delete-account/page": "app/delete-account/page.js",
+  "/page": "app/page.js"
 }

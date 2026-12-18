@@ -14,6 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/support`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${siteUrl}/terms`, changeFrequency: "monthly", priority: 0.3 },
     { url: `${siteUrl}/privacy`, changeFrequency: "monthly", priority: 0.3 },
+    { url: `${siteUrl}/delete-account`, changeFrequency: "monthly", priority: 0.3 },
   ];
 
   const stateRoutes: MetadataRoute.Sitemap = SEO_STATE_PAGES.map((st) => ({
